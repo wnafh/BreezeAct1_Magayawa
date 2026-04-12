@@ -1,62 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>My Booking</title>
+</head>
+<body>
 <div class="container">
-    <div class="card">
-        <h2>My Booking List</h2><br>
+        <div class="card">
+            <h2>My Booking</h2>
+            
+            @if(session('success'))
+                <div class="success">{{ session('success') }}</div>
+            @endif
 
-        <table border="1">
-            <thead>
-                <tr>
-                    <th>Booking ID</th>
-                    <th>Room Type</th>
-                    <th>Check-in</th>
-                    <th>Check-out</th>
-                    <th>Guests</th>
-                    <th>Total Price</th>
-                    <th>Status</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>#001</td>
-                    <td>Single Room</td>
-                    <td>Jan 15, 2024</td>
-                    <td>Jan 16, 2024</td>
-                    <td>1</td>
-                    <td>₱1,500</td>
-                    <td>Confirmed</td>
-                    <td>Paid ✓</td>
-                </tr>
-                <tr>
-                    <td>#002</td>
-                    <td>Double Room</td>
-                    <td>Jan 20, 2024</td>
-                    <td>Jan 22, 2024</td>
-                    <td>2</td>
-                    <td>₱5,000</td>
-                    <td>Pending</td>
-                    <td>
-                        <a href="/payment">Pay Now</a>
-                        <a href="/booking/cancel/2">Cancel</a>
-                    </td>
-                </tr>
-                <tr>
-                    <td>#003</td>
-                    <td>Suite</td>
-                    <td>Feb 1, 2024</td>
-                    <td>Feb 3, 2024</td>
-                    <td>3</td>
-                    <td>₱10,000</td>
-                    <td>Pending</td>
-                    <td>
-                        <a href="/payment">Pay Now</a>
-                        <a href="/booking/cancel/3">Cancel</a>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-
-        <br><br>
-        <a href="/booking/create">+ Make New Booking</a><br>
-        <a href="/dashboard">Back to Dashboard</a>
+            @if(isset($bookings) && count($bookings) > 0)
+                @foreach($bookings as $booking)
+                    <div class="booking-details">
+                        <p><strong>Room Type:</strong> {{ $booking->room_type }}</p>
+                        <p><strong>Check-in Date:</strong> {{ $booking->check_in_date }}</p>
+                        <p><strong>Check-out Date:</strong> {{ $booking->check_out_date }}</p>
+                        <p><strong>Total Price:</strong> ₱{{ number_format($booking->total_price, 2) }}</p>
+                        <p><strong>Status:</strong> {{ ucfirst($booking->status) }}</p>
+                        
+                        @if($booking->status == 'pending')
+                            <a href="{{ route('paymentView', ['booking_id' => $booking->id]) }}" class="pay-btn">Pay Now</a>
+                            <form method="POST" action="{{ route('booking.cancel', $booking->id) }}" style="display: inline;">
+                                @csrf
+                                <button type="submit" name="cancel" class="cancel-btn" onclick="return confirm('Cancel this booking?')">Cancel Booking</button>
+                            </form>
+                        @elseif($booking->status == 'confirmed')
+                            <p class="paid">✓ Paid</p>
+                        @elseif($booking->status == 'cancelled')
+                            <p class="cancelled">Cancelled</p>
+                        @endif
+                    </div>
+                    <hr>
+                @endforeach
+            @else
+                <p>No booking found.</p>
+            @endif
+            
+            <br>
+            <a href="{{ route('bookingView') }}" class="link">+ Make New Booking</a><br>
+            <a href="{{ route('dashboard') }}" class="link">Back to Dashboard</a>
+        </div>
     </div>
-</div>
+</body>
+</html>

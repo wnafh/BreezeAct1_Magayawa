@@ -2,6 +2,10 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\RoomController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -18,10 +22,20 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::view('/new-view', 'bookingView')->name('bookingView');
+    Route::get('/booking', [BookingController::class, 'bookingView'])->name('bookingView');
+    Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
+    Route::get('/booking-list', [BookingController::class, 'bookingListView'])->name('bookingListView');
+    Route::post('/booking/{id}/cancel', [BookingController::class, 'cancel'])->name('booking.cancel');
+    
+    Route::get('/customer', [CustomerController::class, 'customerView'])->name('customerView');
+    Route::post('/customer/update', [CustomerController::class, 'update'])->name('customer.update');
+    
+    Route::get('/payment/{booking_id?}', [PaymentController::class, 'paymentView'])->name('paymentView');
+    Route::post('/payment/process', [PaymentController::class, 'processPayment'])->name('payment.process');
+    
+    Route::get('/rooms', [RoomController::class, 'roomsView'])->name('roomsView');
 });
 
-Route::middleware('auth')->group(function (){
-    Route::view('/new-view', 'paymentView')->name('paymentView');
-});
+
+
 require __DIR__.'/auth.php';

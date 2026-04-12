@@ -16,6 +16,25 @@
                         {{ __('Dashboard') }}
                     </x-nav-link>
                 </div>
+                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                    <x-nav-link :href="route('bookingView')" :active="request()->routeIs('bookingView')">
+                        {{ __('Booking View') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('bookingListView')" :active="request()->routeIs('bookingListView')">
+                        {{ __('Booking List View') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('customerView')" :active="request()->routeIs('customerView')">
+                        {{ __('Customer View') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('paymentView')" :active="request()->routeIs('paymentView')">
+                        {{ __('Payment View') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('roomsView')" :active="request()->routeIs('roomsView')">
+                        {{ __('Rooms View')}}
+                    </x-nav-link>
+                </div>
+            
+        
             </div>
 
             <!-- Settings Dropdown -->

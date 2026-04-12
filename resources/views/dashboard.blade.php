@@ -10,14 +10,8 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
                     {{ __("You're logged in!") }}
-                    <br>
-                    <x-primary-button onclick="window.location='{{route('bookingView')}}'">
-                        View Booking Page
-                    </x-primary-button>
-                    <br>
-                    <x-primary-button onclick="window.location='{{route('paymentView')}}'">
-                        View Payment Page
-                    </x-primary-button>
+        
+                    
 
                 </div>
             </div>

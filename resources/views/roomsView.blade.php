@@ -7,36 +7,24 @@
     <div class="container">
         <div class="card">
             <h2>Available Rooms</h2><br>
-            
-            <div>
-                <div>
-                    <h3>Single Room</h3>
-                    <p>Price: ₱1,500 / night</p>
-                    <p>Max: 1 guest</p>
-                    <p>Available</p>
-                    <a href="/booking/create?room=single">Book Now</a>
-                </div>
 
+            @forelse($rooms as $room)
                 <div>
-                    <h3>Double Room</h3>
-                    <p>Price: ₱2,500 / night</p>
-                    <p>Max: 2 guests</p>
-                    <p>Available</p>
-                    <a href="/booking/create?room=double">Book Now</a>
+                    <h3>{{ $room->type }}</h3>
+                    <p>Room Number: {{ $room->room_number }}</p>
+                    <p>Price: ₱{{ number_format($room->price_per_night, 2) }} / night</p>
+                    <p>Max: {{ $room->max_guests }} guest(s)</p>
+                    <p>Status: {{ ucfirst($room->status) }}</p>
+                    <a href="{{ route('bookingView') }}">Book Now</a>
                 </div>
-
-                <div>
-                    <h3>Suite</h3>
-                    <p>Price: ₱5,000 / night</p>
-                    <p>Max: 4 guests</p>
-                    <p>Available</p>
-                    <a href="/booking/create?room=suite">Book Now</a>
-                </div>
-            </div>
+                <hr>
+            @empty
+                <p>No rooms available at the moment.</p>
+            @endforelse
 
             <br><br>
-            <a href="/dashboard">Back to Dashboard</a>
+            <a href="{{ route('dashboard') }}">Back to Dashboard</a>
         </div>
     </div>
 </body>
-</htm>
+</html>
